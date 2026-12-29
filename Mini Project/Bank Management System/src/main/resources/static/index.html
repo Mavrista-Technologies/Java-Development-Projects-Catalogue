@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Management System — Mavrista Java</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <span class="badge">MINI · FinTech · PORT 6002</span>
+        <h1>Bank Management System</h1>
+        <p class="subtitle">Core banking ledger with account CRUD, deposit, withdrawal, and balance validation.</p>
+      </div>
+      <div class="top-actions">
+        <a href="/api/export" class="btn btn-ghost">Export CSV</a>
+        <button id="openAddBtn" class="btn btn-primary">+ Add Account</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><span class="kpi-label">Total Records</span><strong id="kpiTotal">—</strong></div>
+      <div class="kpi"><span class="kpi-label" id="kpiMetricLabel">Avg Balance (INR)</span><strong id="kpiMetric">—</strong></div>
+      <div class="kpi kpi-alert"><span class="kpi-label" id="kpiAlertLabel">Low Balance (<5000)</span><strong id="kpiAlert">—</strong></div>
+      <div class="kpi"><span class="kpi-label">Runtime</span><strong id="kpiJava">JDK 23</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Account Records</h2>
+        <input id="searchInput" class="search" placeholder="Search records...">
+      </div>
+      <div id="toast" class="toast hidden"></div>
+      <div class="table-wrap">
+        <table id="recordsTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Account</h3>
+        <button id="closeModal" class="btn btn-ghost">✕</button>
+      </div>
+      <form id="recordForm"></form>
+    </div>
+  </div>
+
+  <script>
+    window.APP_CONFIG = {
+      title: "Bank Management System",
+      tier: "Mini",
+      primaryEntity: "Account",
+      authRequired: false,
+      fields: [{"key": "accountNo", "label": "Account No", "type": "text", "required": true}, {"key": "holderName", "label": "Account Holder", "type": "text", "required": true}, {"key": "accountType", "label": "Type", "type": "select:Savings,Current,Fixed Deposit", "required": true}, {"key": "branch", "label": "Branch", "type": "text", "required": true}, {"key": "balance", "label": "Balance (INR)", "type": "number", "required": true}, {"key": "phone", "label": "Phone", "type": "text", "required": true}, {"key": "status", "label": "Status", "type": "select:Active,Frozen,Closed", "required": true}],
+      actions: [{"id": "deposit_5000", "label": "+ Deposit \u20b95,000", "desc": "Credits \u20b95,000 to account balance"}, {"id": "withdraw_2000", "label": "- Withdraw \u20b92,000", "desc": "Debits \u20b92,000 with overdraft protection"}]
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

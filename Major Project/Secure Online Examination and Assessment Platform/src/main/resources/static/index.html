@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Online Examination and Assessment Platform — Mavrista Java</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <span class="badge">MAJOR · EdTech / Security · PORT 6017</span>
+        <h1>Secure Online Examination and Assessment Platform</h1>
+        <p class="subtitle">Secure assessment platform with integrity flags, tab-switch violation counters, percentile scoring, and RBAC.</p>
+      </div>
+      <div class="top-actions">
+        <a href="/api/export" class="btn btn-ghost">Export CSV</a>
+        <button id="openAddBtn" class="btn btn-primary">+ Add ExamAttempt</button>
+      </div>
+    </header>
+
+      <div id="authBar" class="auth-bar">
+        <span id="authStatus">🔒 Read-only mode (Sign in to edit)</span>
+        <form id="loginForm" class="inline-form">
+          <input id="loginUser" placeholder="admin" value="admin" required>
+          <input id="loginPass" type="password" placeholder="admin123" value="admin123" required>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+        <button id="logoutBtn" class="btn btn-ghost hidden">Logout</button>
+      </div>
+    <section class="kpis">
+      <div class="kpi"><span class="kpi-label">Total Records</span><strong id="kpiTotal">—</strong></div>
+      <div class="kpi"><span class="kpi-label" id="kpiMetricLabel">Avg Score (%)</span><strong id="kpiMetric">—</strong></div>
+      <div class="kpi kpi-alert"><span class="kpi-label" id="kpiAlertLabel">Integrity Alerts (>2)</span><strong id="kpiAlert">—</strong></div>
+      <div class="kpi"><span class="kpi-label">Runtime</span><strong id="kpiJava">JDK 23</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>ExamAttempt Records</h2>
+        <input id="searchInput" class="search" placeholder="Search records...">
+      </div>
+      <div id="toast" class="toast hidden"></div>
+      <div class="table-wrap">
+        <table id="recordsTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Immutable Audit Trail</h2><button id="refreshAudit" class="btn btn-ghost">Refresh</button></div>
+        <div class="table-wrap"><table id="auditTable"><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+      </section>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add ExamAttempt</h3>
+        <button id="closeModal" class="btn btn-ghost">✕</button>
+      </div>
+      <form id="recordForm"></form>
+    </div>
+  </div>
+
+  <script>
+    window.APP_CONFIG = {
+      title: "Secure Online Examination and Assessment Platform",
+      tier: "Major",
+      primaryEntity: "ExamAttempt",
+      authRequired: true,
+      fields: [{"key": "attemptId", "label": "Attempt ID", "type": "text", "required": true}, {"key": "candidate", "label": "Candidate Name", "type": "text", "required": true}, {"key": "examTitle", "label": "Assessment", "type": "select:Core Java Pro,System Design,DBMS Mastery,Cybersecurity,DSA", "required": true}, {"key": "score", "label": "Score (%)", "type": "number", "required": true}, {"key": "violations", "label": "Tab Violations", "type": "number", "required": true}, {"key": "durationMin", "label": "Time (min)", "type": "number", "required": true}, {"key": "status", "label": "Integrity Status", "type": "select:Verified,Flagged,Disqualified", "required": true}],
+      actions: [{"id": "log_violation", "label": "+ Log Tab Switch", "desc": "Increments violation count & auto-flags >2"}, {"id": "verify_attempt", "label": "Mark Verified", "desc": "Clears proctor review and verifies score"}]
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

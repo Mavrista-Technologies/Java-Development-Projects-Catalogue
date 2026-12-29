@@ -1,0 +1,10 @@
+out/
+target/
+data/*.tsv
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store
